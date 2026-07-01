@@ -10,42 +10,91 @@
   * { box-sizing: border-box; }
   body { margin:0; background:var(--page); color:var(--ink); padding:28px 14px;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  .wrap { max-width:720px; margin:0 auto; background:var(--card); border:1px solid var(--line);
+  a { text-decoration:none; color:inherit; }
+  .wrap { max-width:740px; margin:0 auto; background:var(--card); border:1px solid var(--line);
     border-radius:16px; padding:26px 22px 30px; }
-  h1 { font-size:21px; font-weight:600; margin:0 0 4px; text-align:center; }
-  .sub { font-size:14px; color:var(--muted); margin:0 auto 6px; text-align:center; max-width:560px; }
-  .hubwrap { overflow-x:auto; }
-  .hub { position:relative; width:640px; height:420px; margin:6px auto 0; }
-  .spokes { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
-  .node { position:absolute; transform:translate(-50%,-50%); z-index:1; width:158px;
-    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
-    border-radius:13px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
-  .badge { flex:0 0 auto; width:42px; height:42px; border-radius:10px; border:2px solid;
-    display:flex; align-items:center; justify-content:center; background:var(--card); }
+  h1 { font-size:21px; font-weight:600; margin:0 0 2px; text-align:center; }
+  .sub { font-size:13.5px; color:var(--muted); margin:0 auto 4px; text-align:center; max-width:580px; }
+  .plabel { font-size:13px; font-weight:600; color:#334155; text-align:center; margin:20px 0 6px; }
+  .hint { font-size:11.5px; color:var(--muted); text-align:center; margin:-2px 0 8px; }
+
+  /* ---- Panel 1: the sequence ---- */
+  .seqwrap { overflow-x:auto; padding-bottom:4px; }
+  .seq { display:flex; align-items:stretch; gap:4px; width:max-content; margin:0 auto; }
+  .step { width:124px; text-align:center; background:var(--card); border:1px solid var(--line);
+    border-radius:13px; padding:11px 8px 12px; display:flex; flex-direction:column; align-items:center;
+    box-shadow:0 1px 3px rgba(0,0,0,.06); transition:box-shadow .15s, transform .15s; }
+  .step:hover { box-shadow:0 3px 10px rgba(0,0,0,.12); transform:translateY(-2px); }
+  .numb { width:20px; height:20px; border-radius:50%; background:#334155; color:#fff; font-size:11px;
+    font-weight:600; display:flex; align-items:center; justify-content:center; margin-bottom:7px; }
+  .badge { width:42px; height:42px; border-radius:10px; border:2px solid; background:#fff;
+    display:flex; align-items:center; justify-content:center; }
   .logo { display:block; width:23px; height:23px; background-color:var(--c);
     -webkit-mask:var(--m) center/contain no-repeat; mask:var(--m) center/contain no-repeat; }
   .badge i { font-size:24px; }
-  .nm { font-size:13px; font-weight:600; line-height:1.15; }
-  .ds { font-size:11px; color:var(--muted); line-height:1.22; margin-top:2px; }
-  .center { width:184px; border:2px solid #D97757; box-shadow:0 3px 14px rgba(217,119,87,.20);
-    padding:12px 14px; }
+  .sname { font-weight:600; font-size:12.5px; margin-top:7px; line-height:1.15; }
+  .slab { font-size:10.5px; color:var(--muted); margin-top:2px; line-height:1.25; }
+  .sar { align-self:center; color:#cbd5e1; font-size:20px; font-weight:700; flex:0 0 auto; }
+
+  /* ---- Panel 2: the hub ---- */
+  .hubwrap { overflow-x:auto; }
+  .hub { position:relative; width:640px; height:420px; margin:4px auto 0; }
+  .spokes { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .node { position:absolute; transform:translate(-50%,-50%); z-index:1; width:158px;
+    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
+    border-radius:13px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,.06);
+    transition:box-shadow .15s, transform .15s; }
+  a.node:hover { box-shadow:0 3px 12px rgba(0,0,0,.14); transform:translate(-50%,-50%) scale(1.03); }
+  .node .nm { font-size:13px; font-weight:600; line-height:1.15; }
+  .node .ds { font-size:11px; color:var(--muted); line-height:1.22; margin-top:2px; }
+  .center { width:184px; border:2px solid #D97757; box-shadow:0 3px 14px rgba(217,119,87,.20); padding:12px 14px; }
   .center .badge { width:50px; height:50px; border-color:#D97757; }
   .center .logo { width:31px; height:31px; }
   .center .nm { font-size:16px; }
-  .center .ds { font-size:11.5px; }
-  .flow { margin:18px auto 0; max-width:600px; background:var(--page); border:1px solid #eef2f7;
-    border-radius:12px; padding:13px 16px; font-size:13px; color:#374151; line-height:1.7; text-align:center; }
-  .flow b { color:#111827; }
-  .flow img { width:15px; height:15px; vertical-align:-3px; margin:0 1px; }
-  .flow .ar { color:#9ca3af; font-weight:700; margin:0 2px; }
-  .foot { margin-top:14px; font-size:12px; color:var(--muted); text-align:center; }
+  .foot { margin-top:16px; font-size:12px; color:var(--muted); text-align:center; }
 </style>
 </head>
 <body>
   <div class="wrap">
     <h1>What actually happens when you chat with Claude</h1>
-    <p class="sub">You only ever talk to <b>Claude</b>, in the middle. It quietly drives all the tools around it — so you never have to.</p>
+    <p class="sub">You do the talking. Claude does the building, publishing, and the technical parts.</p>
 
+    <p class="plabel">1 &nbsp;·&nbsp; The order it happens</p>
+    <p class="hint">Tap any logo to open that tool.</p>
+    <div class="seqwrap"><div class="seq">
+      <a class="step" href="https://claude.com/claude-code" target="_blank" rel="noopener">
+        <span class="numb">1</span>
+        <span class="badge" style="border-color:#D97757;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/claude.svg'); --c:#D97757;"></span></span>
+        <span class="sname">Claude Code</span><span class="slab">You ask — it does the work</span>
+      </a>
+      <span class="sar">&rarr;</span>
+      <a class="step" href="https://astro.build" target="_blank" rel="noopener">
+        <span class="numb">2</span>
+        <span class="badge" style="border-color:#BC52EE;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/astro.svg'); --c:#BC52EE;"></span></span>
+        <span class="sname">Astro</span><span class="slab">Builds your web pages</span>
+      </a>
+      <span class="sar">&rarr;</span>
+      <a class="step" href="https://github.com" target="_blank" rel="noopener">
+        <span class="numb">3</span>
+        <span class="badge" style="border-color:#181717;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg'); --c:#181717;"></span></span>
+        <span class="sname">GitHub</span><span class="slab">Saves a backup</span>
+      </a>
+      <span class="sar">&rarr;</span>
+      <a class="step" href="https://www.cloudflare.com" target="_blank" rel="noopener">
+        <span class="numb">4</span>
+        <span class="badge" style="border-color:#F38020;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/cloudflare.svg'); --c:#F38020;"></span></span>
+        <span class="sname">Cloudflare</span><span class="slab">Your domain — goes live</span>
+      </a>
+      <span class="sar">&rarr;</span>
+      <a class="step" href="https://www.google.com/business/" target="_blank" rel="noopener">
+        <span class="numb">5</span>
+        <span class="badge" style="border-color:#4285F4;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/google.svg'); --c:#4285F4;"></span></span>
+        <span class="sname">Google</span><span class="slab">Customers find you</span>
+      </a>
+    </div></div>
+
+    <p class="plabel">2 &nbsp;·&nbsp; How it all connects</p>
+    <p class="hint">You only ever talk to Claude, in the middle. It quietly drives every tool around it.</p>
     <div class="hubwrap"><div class="hub">
       <svg class="spokes" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
         <g stroke="#cbd5e1" stroke-width="2">
@@ -57,62 +106,37 @@
           <line x1="320" y1="205" x2="104" y2="128"/>
         </g>
       </svg>
-
-      <!-- Center -->
-      <div class="node center" style="left:320px; top:205px;">
+      <a class="node center" href="https://claude.com/claude-code" target="_blank" rel="noopener" style="left:320px; top:205px;">
         <span class="badge"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/claude.svg'); --c:#D97757;"></span></span>
         <div><div class="nm">Claude Code</div><div class="ds">You chat here. It does the work.</div></div>
-      </div>
-
-      <!-- Top: laptop -->
+      </a>
       <div class="node" style="left:320px; top:50px;">
         <span class="badge" style="border-color:#64748b;"><i class="ti ti-device-laptop" style="color:#64748b;"></i></span>
         <div><div class="nm">Your laptop</div><div class="ds">Your site's files, while you build</div></div>
       </div>
-
-      <!-- Top-right: Astro -->
-      <div class="node" style="left:536px; top:128px;">
+      <a class="node" href="https://astro.build" target="_blank" rel="noopener" style="left:536px; top:128px;">
         <span class="badge" style="border-color:#BC52EE;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/astro.svg'); --c:#BC52EE;"></span></span>
         <div><div class="nm">Astro</div><div class="ds">Builds fast web pages</div></div>
-      </div>
-
-      <!-- Bottom-right: Cloudflare -->
-      <div class="node" style="left:536px; top:282px;">
+      </a>
+      <a class="node" href="https://www.cloudflare.com" target="_blank" rel="noopener" style="left:536px; top:282px;">
         <span class="badge" style="border-color:#F38020;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/cloudflare.svg'); --c:#F38020;"></span></span>
-        <div><div class="nm">Cloudflare</div><div class="ds">Your domain + hosting → live</div></div>
-      </div>
-
-      <!-- Bottom: Google -->
-      <div class="node" style="left:320px; top:360px;">
+        <div><div class="nm">Cloudflare</div><div class="ds">Your domain + hosting &rarr; live</div></div>
+      </a>
+      <a class="node" href="https://www.google.com/business/" target="_blank" rel="noopener" style="left:320px; top:360px;">
         <span class="badge" style="border-color:#4285F4;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/google.svg'); --c:#4285F4;"></span></span>
         <div><div class="nm">Google</div><div class="ds">Where customers find you</div></div>
-      </div>
-
-      <!-- Bottom-left: SEO -->
-      <div class="node" style="left:104px; top:282px;">
+      </a>
+      <a class="node" href="https://search.google.com/search-console/about" target="_blank" rel="noopener" style="left:104px; top:282px;">
         <span class="badge" style="border-color:#0F766E;"><i class="ti ti-target-arrow" style="color:#0F766E;"></i></span>
         <div><div class="nm">SEO research</div><div class="ds">Finds what people search for</div></div>
-      </div>
-
-      <!-- Top-left: GitHub -->
-      <div class="node" style="left:104px; top:128px;">
+      </a>
+      <a class="node" href="https://github.com" target="_blank" rel="noopener" style="left:104px; top:128px;">
         <span class="badge" style="border-color:#181717;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg'); --c:#181717;"></span></span>
         <div><div class="nm">GitHub</div><div class="ds">Saves a backup of every version</div></div>
-      </div>
+      </a>
     </div></div>
 
-    <div class="flow">
-      <b>What happens when you say &ldquo;put it live&rdquo;:</b><br>
-      you ask Claude <span class="ar">›</span> it edits the files on your laptop
-      <span class="ar">›</span> saves a backup to
-      <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg" alt="GitHub"> GitHub
-      <span class="ar">›</span> publishes to
-      <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/cloudflare.svg" alt="Cloudflare"> Cloudflare (your site goes live)
-      <span class="ar">›</span> customers find you on
-      <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/google.svg" alt="Google"> Google.
-    </div>
-
-    <p class="foot">You do the talking. Claude does the building, publishing, and the technical parts.</p>
+    <p class="foot">Steps 1&ndash;3 are the one-time setup; then you and Claude just talk, and your roofing site grows.</p>
   </div>
 </body>
 </html>
