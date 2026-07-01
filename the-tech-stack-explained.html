@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your Roofing Website — the tech stack, explained simply</title>
+<style>
+  :root {
+    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --page: #f8fafc; --card: #ffffff;
+    --setup-bar: #475569; --setup-bg: #f1f5f9; --setup-ink: #334155;
+    --seen-bar:  #0f766e; --seen-bg:  #ecfdf5; --seen-ink:  #115e59;
+    --lead-bar:  #b45309; --lead-bg:  #fffbeb; --lead-ink:  #92400e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.5; padding: 32px 16px; }
+  .wrap { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 32px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+  .row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border-radius: 12px;
+    border-left: 5px solid; margin-bottom: 12px; }
+  .num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; font-size: 15px; }
+  .rt { font-weight: 600; font-size: 16px; margin: 3px 0 2px; }
+  .rd { font-size: 14px; color: var(--muted); margin: 0; }
+  .setup { background: var(--setup-bg); border-left-color: var(--setup-bar); }
+  .setup .num { background: var(--setup-bar); } .setup .rt { color: var(--setup-ink); }
+  .seen  { background: var(--seen-bg);  border-left-color: var(--seen-bar); }
+  .seen .num { background: var(--seen-bar); } .seen .rt { color: var(--seen-ink); }
+  .lead  { background: var(--lead-bg);  border-left-color: var(--lead-bar); }
+  .lead .num { background: var(--lead-bar); } .lead .rt { color: var(--lead-ink); }
+  .flow { margin: 22px 0 0; padding: 16px; background: var(--page); border-radius: 12px; font-size: 14px; }
+  .flow b { color: var(--ink); }
+  .foot { margin-top: 22px; font-size: 13px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Your roofing website: the 6 pieces</h1>
+    <p class="sub">And the order we build them. You do a few small things; the AI builder does the rest.</p>
+
+    <div class="legend">
+      <span><span class="dot" style="background:var(--setup-bar)"></span> The one-time setup</span>
+      <span><span class="dot" style="background:var(--seen-bar)"></span> What customers see</span>
+      <span><span class="dot" style="background:var(--lead-bar)"></span> Your leads</span>
+    </div>
+
+    <div class="row setup"><div class="num">1</div><div>
+      <p class="rt">Your address on the internet</p>
+      <p class="rd">Domain + Cloudflare — where your site lives. Fast, secure, and about $10/year.</p></div></div>
+
+    <div class="row setup"><div class="num">2</div><div>
+      <p class="rt">The building system</p>
+      <p class="rd">Astro turns your words into web pages that load instantly. Free to run.</p></div></div>
+
+    <div class="row setup"><div class="num">3</div><div>
+      <p class="rt">Your AI builder</p>
+      <p class="rd">Claude Code does the technical work — and gets smarter every time you use it.</p></div></div>
+
+    <div class="row seen"><div class="num">4</div><div>
+      <p class="rt">What your customers see</p>
+      <p class="rd">Home, service pages, your service-area towns, and helpful guides — all in your voice.</p></div></div>
+
+    <div class="row seen"><div class="num">5</div><div>
+      <p class="rt">How people find you</p>
+      <p class="rd">Google search, AI search, and your Google Business Profile (the map + reviews).</p></div></div>
+
+    <div class="row lead"><div class="num">6</div><div>
+      <p class="rt">How leads reach you</p>
+      <p class="rd">A free-estimate form and your phone number &rarr; the booked job.</p></div></div>
+
+    <div class="flow">
+      <b>How a customer becomes a lead:</b> someone searches "roofer near me" &rarr; finds you on Google
+      or the map &rarr; lands on a page built to convert &rarr; taps to call or fills the free-estimate
+      form &rarr; you call them back fast &rarr; you win the job.
+    </div>
+
+    <p class="foot">Built with Astro + Cloudflare + Claude Code. Steps 1–3 you set up once; steps 4–6 keep working for you.</p>
+  </div>
+</body>
+</html>

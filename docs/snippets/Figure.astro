@@ -1,0 +1,46 @@
+---
+// Image figure with required alt + explicit dimensions (no CLS) + lazy/eager.
+// Works with SVG infographics (/images/*.svg) and raster (drop a jpg/png/webp in
+// /public/images and pass its path). For optimized raster at scale, swap to
+// astro:assets <Image> here later — the call sites stay the same.
+interface Props {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption?: string;
+  eager?: boolean;
+  frame?: boolean;
+  class?: string;
+}
+const { src, alt, width, height, caption, eager = false, frame = true, class: cls = '' } = Astro.props;
+---
+<figure class:list={['figure', frame && 'figure--frame', cls]}>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : 'auto'}
+  />
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>
+
+<style>
+  .figure { margin: 0; }
+  .figure img { width: 100%; height: auto; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow-sm); }
+  .figure--frame img {
+    background: var(--color-surface);
+    border: 1px solid var(--color-neutral-200);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4);
+  }
+  .figure figcaption {
+    margin-top: var(--space-3);
+    font-size: var(--text-small);
+    color: var(--color-neutral-600);
+    text-align: center;
+  }
+</style>

@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+.astro/
+.wrangler/
+
+# secrets / env — NEVER commit real keys
+.env
+.env.*
+!.env.local.example
+
+# macOS
+.DS_Store
+
+# Observation logs — daily NDJSON files (the folder + .gitkeep stay tracked)
+.claude/observations/*.ndjson
+
+# Local-only Claude Code settings
+.claude/settings.local.json
+.CLAUDE.local.md
+
+# Editor / OS junk
+.vscode/
+.idea/
+*.swp
+*~
