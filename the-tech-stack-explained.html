@@ -3,84 +3,116 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Your Roofing Website — the tech stack, explained simply</title>
+<title>What happens when you chat with Claude Code</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css" />
 <style>
-  :root {
-    --ink: #1f2937; --muted: #6b7280; --line: #e5e7eb; --page: #f8fafc; --card: #ffffff;
-    --setup-bar: #475569; --setup-bg: #f1f5f9; --setup-ink: #334155;
-    --seen-bar:  #0f766e; --seen-bg:  #ecfdf5; --seen-ink:  #115e59;
-    --lead-bar:  #b45309; --lead-bg:  #fffbeb; --lead-ink:  #92400e;
-  }
+  :root { --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --page:#f8fafc; --card:#ffffff; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--page); color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    line-height: 1.5; padding: 32px 16px; }
-  .wrap { max-width: 780px; margin: 0 auto; background: var(--card); border: 1px solid var(--line);
-    border-radius: 16px; padding: 32px; }
-  h1 { font-size: 24px; margin: 0 0 4px; }
-  .sub { color: var(--muted); margin: 0 0 24px; font-size: 15px; }
-  .legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 0 0 24px; font-size: 13px; color: var(--muted); }
-  .legend span { display: inline-flex; align-items: center; gap: 6px; }
-  .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
-  .row { display: flex; align-items: flex-start; gap: 14px; padding: 14px 16px; border-radius: 12px;
-    border-left: 5px solid; margin-bottom: 12px; }
-  .num { flex: 0 0 auto; width: 30px; height: 30px; border-radius: 50%; color: #fff; font-weight: 600;
-    display: flex; align-items: center; justify-content: center; font-size: 15px; }
-  .rt { font-weight: 600; font-size: 16px; margin: 3px 0 2px; }
-  .rd { font-size: 14px; color: var(--muted); margin: 0; }
-  .setup { background: var(--setup-bg); border-left-color: var(--setup-bar); }
-  .setup .num { background: var(--setup-bar); } .setup .rt { color: var(--setup-ink); }
-  .seen  { background: var(--seen-bg);  border-left-color: var(--seen-bar); }
-  .seen .num { background: var(--seen-bar); } .seen .rt { color: var(--seen-ink); }
-  .lead  { background: var(--lead-bg);  border-left-color: var(--lead-bar); }
-  .lead .num { background: var(--lead-bar); } .lead .rt { color: var(--lead-ink); }
-  .flow { margin: 22px 0 0; padding: 16px; background: var(--page); border-radius: 12px; font-size: 14px; }
-  .flow b { color: var(--ink); }
-  .foot { margin-top: 22px; font-size: 13px; color: var(--muted); text-align: center; }
+  body { margin:0; background:var(--page); color:var(--ink); padding:28px 14px;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  .wrap { max-width:720px; margin:0 auto; background:var(--card); border:1px solid var(--line);
+    border-radius:16px; padding:26px 22px 30px; }
+  h1 { font-size:21px; font-weight:600; margin:0 0 4px; text-align:center; }
+  .sub { font-size:14px; color:var(--muted); margin:0 auto 6px; text-align:center; max-width:560px; }
+  .hubwrap { overflow-x:auto; }
+  .hub { position:relative; width:640px; height:420px; margin:6px auto 0; }
+  .spokes { position:absolute; inset:0; width:100%; height:100%; z-index:0; }
+  .node { position:absolute; transform:translate(-50%,-50%); z-index:1; width:158px;
+    display:flex; align-items:center; gap:10px; background:var(--card); border:1px solid var(--line);
+    border-radius:13px; padding:10px 12px; box-shadow:0 1px 3px rgba(0,0,0,.06); }
+  .badge { flex:0 0 auto; width:42px; height:42px; border-radius:10px; border:2px solid;
+    display:flex; align-items:center; justify-content:center; background:var(--card); }
+  .logo { display:block; width:23px; height:23px; background-color:var(--c);
+    -webkit-mask:var(--m) center/contain no-repeat; mask:var(--m) center/contain no-repeat; }
+  .badge i { font-size:24px; }
+  .nm { font-size:13px; font-weight:600; line-height:1.15; }
+  .ds { font-size:11px; color:var(--muted); line-height:1.22; margin-top:2px; }
+  .center { width:184px; border:2px solid #D97757; box-shadow:0 3px 14px rgba(217,119,87,.20);
+    padding:12px 14px; }
+  .center .badge { width:50px; height:50px; border-color:#D97757; }
+  .center .logo { width:31px; height:31px; }
+  .center .nm { font-size:16px; }
+  .center .ds { font-size:11.5px; }
+  .flow { margin:18px auto 0; max-width:600px; background:var(--page); border:1px solid #eef2f7;
+    border-radius:12px; padding:13px 16px; font-size:13px; color:#374151; line-height:1.7; text-align:center; }
+  .flow b { color:#111827; }
+  .flow img { width:15px; height:15px; vertical-align:-3px; margin:0 1px; }
+  .flow .ar { color:#9ca3af; font-weight:700; margin:0 2px; }
+  .foot { margin-top:14px; font-size:12px; color:var(--muted); text-align:center; }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <h1>Your roofing website: the 6 pieces</h1>
-    <p class="sub">And the order we build them. You do a few small things; the AI builder does the rest.</p>
+    <h1>What actually happens when you chat with Claude</h1>
+    <p class="sub">You only ever talk to <b>Claude</b>, in the middle. It quietly drives all the tools around it — so you never have to.</p>
 
-    <div class="legend">
-      <span><span class="dot" style="background:var(--setup-bar)"></span> The one-time setup</span>
-      <span><span class="dot" style="background:var(--seen-bar)"></span> What customers see</span>
-      <span><span class="dot" style="background:var(--lead-bar)"></span> Your leads</span>
-    </div>
+    <div class="hubwrap"><div class="hub">
+      <svg class="spokes" viewBox="0 0 640 420" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <g stroke="#cbd5e1" stroke-width="2">
+          <line x1="320" y1="205" x2="320" y2="50"/>
+          <line x1="320" y1="205" x2="536" y2="128"/>
+          <line x1="320" y1="205" x2="536" y2="282"/>
+          <line x1="320" y1="205" x2="320" y2="360"/>
+          <line x1="320" y1="205" x2="104" y2="282"/>
+          <line x1="320" y1="205" x2="104" y2="128"/>
+        </g>
+      </svg>
 
-    <div class="row setup"><div class="num">1</div><div>
-      <p class="rt">Your address on the internet</p>
-      <p class="rd">Domain + Cloudflare — where your site lives. Fast, secure, and about $10/year.</p></div></div>
+      <!-- Center -->
+      <div class="node center" style="left:320px; top:205px;">
+        <span class="badge"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/claude.svg'); --c:#D97757;"></span></span>
+        <div><div class="nm">Claude Code</div><div class="ds">You chat here. It does the work.</div></div>
+      </div>
 
-    <div class="row setup"><div class="num">2</div><div>
-      <p class="rt">The building system</p>
-      <p class="rd">Astro turns your words into web pages that load instantly. Free to run.</p></div></div>
+      <!-- Top: laptop -->
+      <div class="node" style="left:320px; top:50px;">
+        <span class="badge" style="border-color:#64748b;"><i class="ti ti-device-laptop" style="color:#64748b;"></i></span>
+        <div><div class="nm">Your laptop</div><div class="ds">Your site's files, while you build</div></div>
+      </div>
 
-    <div class="row setup"><div class="num">3</div><div>
-      <p class="rt">Your AI builder</p>
-      <p class="rd">Claude Code does the technical work — and gets smarter every time you use it.</p></div></div>
+      <!-- Top-right: Astro -->
+      <div class="node" style="left:536px; top:128px;">
+        <span class="badge" style="border-color:#BC52EE;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/astro.svg'); --c:#BC52EE;"></span></span>
+        <div><div class="nm">Astro</div><div class="ds">Builds fast web pages</div></div>
+      </div>
 
-    <div class="row seen"><div class="num">4</div><div>
-      <p class="rt">What your customers see</p>
-      <p class="rd">Home, service pages, your service-area towns, and helpful guides — all in your voice.</p></div></div>
+      <!-- Bottom-right: Cloudflare -->
+      <div class="node" style="left:536px; top:282px;">
+        <span class="badge" style="border-color:#F38020;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/cloudflare.svg'); --c:#F38020;"></span></span>
+        <div><div class="nm">Cloudflare</div><div class="ds">Your domain + hosting → live</div></div>
+      </div>
 
-    <div class="row seen"><div class="num">5</div><div>
-      <p class="rt">How people find you</p>
-      <p class="rd">Google search, AI search, and your Google Business Profile (the map + reviews).</p></div></div>
+      <!-- Bottom: Google -->
+      <div class="node" style="left:320px; top:360px;">
+        <span class="badge" style="border-color:#4285F4;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/google.svg'); --c:#4285F4;"></span></span>
+        <div><div class="nm">Google</div><div class="ds">Where customers find you</div></div>
+      </div>
 
-    <div class="row lead"><div class="num">6</div><div>
-      <p class="rt">How leads reach you</p>
-      <p class="rd">A free-estimate form and your phone number &rarr; the booked job.</p></div></div>
+      <!-- Bottom-left: SEO -->
+      <div class="node" style="left:104px; top:282px;">
+        <span class="badge" style="border-color:#0F766E;"><i class="ti ti-target-arrow" style="color:#0F766E;"></i></span>
+        <div><div class="nm">SEO research</div><div class="ds">Finds what people search for</div></div>
+      </div>
+
+      <!-- Top-left: GitHub -->
+      <div class="node" style="left:104px; top:128px;">
+        <span class="badge" style="border-color:#181717;"><span class="logo" style="--m:url('https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg'); --c:#181717;"></span></span>
+        <div><div class="nm">GitHub</div><div class="ds">Saves a backup of every version</div></div>
+      </div>
+    </div></div>
 
     <div class="flow">
-      <b>How a customer becomes a lead:</b> someone searches "roofer near me" &rarr; finds you on Google
-      or the map &rarr; lands on a page built to convert &rarr; taps to call or fills the free-estimate
-      form &rarr; you call them back fast &rarr; you win the job.
+      <b>What happens when you say &ldquo;put it live&rdquo;:</b><br>
+      you ask Claude <span class="ar">›</span> it edits the files on your laptop
+      <span class="ar">›</span> saves a backup to
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/github.svg" alt="GitHub"> GitHub
+      <span class="ar">›</span> publishes to
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/cloudflare.svg" alt="Cloudflare"> Cloudflare (your site goes live)
+      <span class="ar">›</span> customers find you on
+      <img src="https://cdn.jsdelivr.net/npm/simple-icons/icons/google.svg" alt="Google"> Google.
     </div>
 
-    <p class="foot">Built with Astro + Cloudflare + Claude Code. Steps 1–3 you set up once; steps 4–6 keep working for you.</p>
+    <p class="foot">You do the talking. Claude does the building, publishing, and the technical parts.</p>
   </div>
 </body>
 </html>
